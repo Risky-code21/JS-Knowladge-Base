@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         todoList: "todo-list/index.html",
+        counter: "counter/counter.html",
       },
     },
   },
