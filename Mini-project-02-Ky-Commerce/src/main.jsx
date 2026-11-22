@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { AlertButtonV1, AlertButtonV2 } from '../Component/AlertButton.jsx'
 import ToolBar from '../Component/ToolBar.jsx'
 import GreetingForm from '../Component/GreetingForm.jsx'
+import CounterButton from '../Component/CounterButton.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -19,6 +20,9 @@ createRoot(document.getElementById('root')).render(
 
       {/* Side effect berdasarkan form submission */}
       <GreetingForm />
+
+      {/* Counting value sebelum menggunakan state */}
+      <CounterButton />
     </div>
   </StrictMode>,
 )
