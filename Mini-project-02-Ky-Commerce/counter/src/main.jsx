@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import Counter from "../component/Counter";
 import { HiddenAbleCounter } from "../component/HiddenAbleCounter";
+import ResetCounter from "../component/ResetCounter";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -44,6 +45,9 @@ createRoot(document.getElementById("root")).render(
 
         <HiddenAbleCounter />
       </div>
+
+      {/* Elemen counter yang bisa digunakan untuk melihat bagaimana perilaku react dalam mereset state */}
+      <ResetCounter />
     </div>
   </StrictMode>,
 );
