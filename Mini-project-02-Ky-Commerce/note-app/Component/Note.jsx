@@ -1,17 +1,18 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { NotesDispatchContext } from "./NoteContext";
 
-export default function Note({ note, handleChange, handleDelete, index }) {
+export default function Note({ note, index }) {
   const [isEditing, setEditing] = useState(false);
   const [updatedText, setupdatedText] = useState(note.text);
+  const dispatch = useContext(NotesDispatchContext);
 
   function inputHandle(event) {
     isEditing ? setupdatedText(event.target.value) : setupdatedText(note.text);
   }
 
   function handleUpdate() {
-    setupdatedText(note.text);
     setEditing(!isEditing);
-    handleChange({ ...note, text: updatedText });
+    dispatch({ type: "CHANGE_NOTE", ...note, text: updatedText });
   }
 
   return (
@@ -56,7 +57,7 @@ export default function Note({ note, handleChange, handleDelete, index }) {
         <button
           onClick={() =>
             window.confirm("Are you sure want delete this note?") &&
-            handleDelete(note.id)
+            dispatch({ type: "DELETE_NOTE", id: note.id })
           }
         >
           Delete
@@ -77,7 +78,11 @@ export default function Note({ note, handleChange, handleDelete, index }) {
             type="checkbox"
             checked={note.done}
             onChange={(event) =>
-              handleChange({ ...note, done: event.target.checked })
+              dispatch({
+                type: "CHANGE_NOTE",
+                ...note,
+                done: event.target.checked,
+              })
             }
           />
         </label>

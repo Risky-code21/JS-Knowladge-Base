@@ -2,6 +2,7 @@ import { useImmerReducer } from "use-immer";
 import NoteList from "./NoteList";
 import NoteForm from "./NoteForm";
 import { useReducer } from "react";
+import { NotesContext, NotesDispatchContext } from "./NoteContext";
 
 let id = 0;
 export default function NoteApp() {
@@ -54,41 +55,15 @@ export default function NoteApp() {
     }
   }
 
-  // Handler untuk menambahkan note
-  function handleAdd(text) {
-    dispatch({
-      type: "ADD_NOTE",
-      text: text,
-    });
-  }
-
-  // Handle untuk memperbarui note
-  function handleUpdate(note) {
-    dispatch({
-      ...note,
-      type: "CHANGE_NOTE",
-    });
-  }
-
-  // Handle untuk menghapus note
-  function handleDelete(id) {
-    dispatch({
-      type: "DELETE_NOTE",
-      id: id,
-    });
-  }
-
   return (
-    <div>
-      <h1>Halo dari note app</h1>
-
-      {/* Penggunaan props driliing untuk meneruskan handlem dan immer data proxy agar bisa digunakan di child component */}
-      <NoteForm handleAdd={handleAdd} />
-      <NoteList
-        notes={notes}
-        handleChange={handleUpdate}
-        handleDelete={handleDelete}
-      />
-    </div>
+    <NotesContext value={notes}>
+      <NotesDispatchContext value={dispatch}>
+        <div>
+          <h1>Halo dari note app</h1>
+          <NoteForm />
+          <NoteList />
+        </div>
+      </NotesDispatchContext>
+    </NotesContext>
   );
 }

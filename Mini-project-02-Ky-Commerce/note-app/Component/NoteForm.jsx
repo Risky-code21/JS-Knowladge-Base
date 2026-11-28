@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { NotesDispatchContext } from "./NoteContext";
 
 export default function NoteForm({ handleAdd }) {
   const [text, setText] = useState("");
+  const dispatch = useContext(NotesDispatchContext);
 
   function handleChange(event) {
     return setText(event.target.value);
@@ -9,8 +11,11 @@ export default function NoteForm({ handleAdd }) {
 
   function handleClick(event) {
     event.preventDefault();
+    dispatch({
+      type: "ADD_NOTE",
+      text: text,
+    });
     setText("");
-    handleAdd(text);
   }
 
   return (
