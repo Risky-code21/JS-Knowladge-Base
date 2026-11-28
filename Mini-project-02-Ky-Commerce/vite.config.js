@@ -10,6 +10,7 @@ export default defineConfig({
         main: "index.html",
         todoList: "todo-list/index.html",
         counter: "counter/counter.html",
+        note: "note-app/note.html",
       },
     },
   },
