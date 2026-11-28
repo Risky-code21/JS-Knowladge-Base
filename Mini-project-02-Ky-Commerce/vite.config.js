@@ -11,6 +11,7 @@ export default defineConfig({
         todoList: "todo-list/index.html",
         counter: "counter/counter.html",
         note: "note-app/note.html",
+        profile: "profile/profile.html",
       },
     },
   },
