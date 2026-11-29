@@ -12,6 +12,8 @@ export default defineConfig({
         counter: "counter/counter.html",
         note: "note-app/note.html",
         profile: "profile/profile.html",
+        timer: "timer/timer.html",
+        guestForm: "guestForm/guestForm.html/",
       },
     },
   },
