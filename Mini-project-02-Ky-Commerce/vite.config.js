@@ -14,6 +14,7 @@ export default defineConfig({
         profile: "profile/profile.html",
         timer: "timer/timer.html",
         guestForm: "guestForm/guestForm.html/",
+        produk: "product/product.html",
       },
     },
   },
