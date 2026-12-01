@@ -1,7 +1,7 @@
 export default function Sallery() {
   return (
     <div>
-      <h1>Sallery</h1>
+      <h2>Sallery</h2>
       <p>Ini adalah halaman sallery</p>
     </div>
   );

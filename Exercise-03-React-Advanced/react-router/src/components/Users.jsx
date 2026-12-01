@@ -1,7 +1,7 @@
 export default function Users() {
   return (
     <div>
-      <h1>Users</h1>
+      <h2>Users</h2>
       <p>Ini adalah halaman users</p>
     </div>
   );
