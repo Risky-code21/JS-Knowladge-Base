@@ -9,6 +9,7 @@ import DataLayOut from "./components/DataLayout";
 import ProductDetails from "./components/ProductDetails";
 import Images from "./components/Images";
 import NotFound from "./components/NotFound";
+import ProductSearch from "./components/ProductSearch";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -29,6 +30,7 @@ createRoot(document.getElementById("root")).render(
 
             {/* Menggunakan dynamic route untuk mengambil parameter dari URL */}
             <Route path="product/:id/:name" element={<ProductDetails />} />
+            <Route path="product/search" element={<ProductSearch />} />
           </Route>
 
           {/* Fallback route ketika halaman yang dicari melalui URL tidak ditemukan */}
