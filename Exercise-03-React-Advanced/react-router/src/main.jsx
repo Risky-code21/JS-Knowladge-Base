@@ -7,6 +7,8 @@ import Users from "./components/Users";
 import Sallery from "./components/Sallery";
 import DataLayOut from "./components/DataLayout";
 import ProductDetails from "./components/ProductDetails";
+import Images from "./components/Images";
+import NotFound from "./components/NotFound";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -14,8 +16,9 @@ createRoot(document.getElementById("root")).render(
       <BrowserRouter>
         {/* General routing react */}
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route index element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/images/*" element={<Images />} />
 
           {/* Nested routing */}
           <Route path="/data" element={<DataLayOut />}>
@@ -27,6 +30,9 @@ createRoot(document.getElementById("root")).render(
             {/* Menggunakan dynamic route untuk mengambil parameter dari URL */}
             <Route path="product/:id/:name" element={<ProductDetails />} />
           </Route>
+
+          {/* Fallback route ketika halaman yang dicari melalui URL tidak ditemukan */}
+          <Route path="/*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </div>
