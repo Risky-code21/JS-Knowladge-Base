@@ -10,6 +10,9 @@ import ProductDetails from "./components/ProductDetails";
 import Images from "./components/Images";
 import NotFound from "./components/NotFound";
 import ProductSearch from "./components/ProductSearch";
+import PageTwo from "./pages/pageTwo";
+import PageOne from "./pages/pageOne";
+import RootLayout from "./pages/RootLayout";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -31,6 +34,12 @@ createRoot(document.getElementById("root")).render(
             {/* Menggunakan dynamic route untuk mengambil parameter dari URL */}
             <Route path="product/:id/:name" element={<ProductDetails />} />
             <Route path="product/search" element={<ProductSearch />} />
+          </Route>
+
+          {/* Question 1 useSmartScroll */}
+          <Route element={<RootLayout />}>
+            <Route path="page/one" element={<PageOne />} />
+            <Route path="page/two" element={<PageTwo />} />
           </Route>
 
           {/* Fallback route ketika halaman yang dicari melalui URL tidak ditemukan */}
