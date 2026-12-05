@@ -5,12 +5,12 @@ import { Provider } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router";
 import App from "./App.jsx";
 import { configureStore } from "@reduxjs/toolkit";
-import { counterSlice } from "./counterSlice.js";
+import counterSlice from "./counterSlice.js";
 import CounterApp from "./Counter.jsx";
 
 const store = configureStore({
   reducer: {
-    counter: counterSlice.reducer,
+    counter: counterSlice,
   },
 });
 
@@ -20,7 +20,16 @@ createRoot(document.getElementById("root")).render(
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<App />} />
-          <Route path="/counter" element={<CounterApp />} />
+          <Route
+            path="/counter"
+            element={
+              // Kita bisa menambahkan beberapa komponen CounterApp sekaligus, karena kita sudah menggunakan Redux, maka state counter akan tetap sama di semua komponen CounterApp yang ada.
+              <>
+                <CounterApp />
+                <CounterApp />
+              </>
+            }
+          />
         </Routes>
       </BrowserRouter>
     </Provider>
