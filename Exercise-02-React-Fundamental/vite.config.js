@@ -13,7 +13,7 @@ export default defineConfig({
         note: "note-app/note.html",
         profile: "profile/profile.html",
         timer: "timer/timer.html",
-        guestForm: "guestForm/guestForm.html/",
+        guestForm: "guestForm/guestForm.html",
         produk: "product/product.html",
       },
     },

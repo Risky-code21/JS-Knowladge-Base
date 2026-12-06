@@ -45,6 +45,7 @@ export default function NoteApp() {
         done: false,
       });
     } else if (action.type === "CHANGE_NOTE") {
+      console.log(notes);
       const index = notes.findIndex((note) => note.id === action.id);
       notes[index] = { ...action };
     } else if (action.type === "DELETE_NOTE") {
