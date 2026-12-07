@@ -13,6 +13,7 @@ import ProductSearch from "./components/ProductSearch";
 import PageTwo from "./pages/pageTwo";
 import PageOne from "./pages/pageOne";
 import RootLayout from "./pages/RootLayout";
+import SignalTaster from "./pages/SignalTaster";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -41,6 +42,8 @@ createRoot(document.getElementById("root")).render(
             <Route path="page/one" element={<PageOne />} />
             <Route path="page/two" element={<PageTwo />} />
           </Route>
+
+          <Route path="/signal" element={<SignalTaster />}></Route>
 
           {/* Fallback route ketika halaman yang dicari melalui URL tidak ditemukan */}
           <Route path="/*" element={<NotFound />} />
