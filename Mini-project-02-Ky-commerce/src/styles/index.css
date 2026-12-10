@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@400..700&display=swap");
+@import "tailwindcss";
+
+/* Melakukan kustomitasi utility class dari tailwind css */
+/* Melakukan kustomisasi pada class dark, agar css sepesific selector setara dengan semua class, dan mudah ditimpa */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Properti css untuk merubah style secara toggle kedalam light mode default dari web element */
+  color-scheme: light;
+  /* Warna dasar */
+  --base-canvas: var(--color-stone-50);
+  --base-surface: var(--color-white);
+  --base-ink: var(--color-stone-900);
+  --base-brand: var(--color-teal-700);
+  --base-on-brand: var(--color-stone-100);
+
+  /* Status seperti: error, warning dan done memang sengaja tidak dibuat, karena aku akan menggunakan utility class secara langsung untuk membuat kustomisasinya, mungkin akan dilakukan secara inline atau didefinisikan secara langsung didalam index css ini */
+}
+
+.dark {
+  /* Properti css untuk merubah style secara toggle kedalam dark mode default dari web element */
+  color-scheme: dark;
+  --base-canvas: var(--color-stone-950);
+  --base-surface: var(--color-stone-900);
+  --base-ink: var(--color-stone-100);
+  --base-brand: var(--color-teal-500);
+  --base-on-brand: var(--color-stone-950);
+}
+
+/* Menggunakan direktif ini dalam runtime lebih dinamis untuk pergantian class dalam element HTML*/
+@theme inline {
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  /* Permukaan & Turunannya */
+  --color-canvas: var(--base-canvas);
+  --color-surface: var(--base-surface);
+  --color-surface-muted: color-mix(
+    /* Digunakan untuk mencampur warna yang diseleksi dengan cakupan warna standar RGB */
+      in srgb,
+    /* Menggunakan warna base surface dengan persentase 92% */
+      var(--base-surface) 92%,
+    var(--base-ink)
+  );
+  --color-line: color-mix(in srgb, var(--base-surface) 85%, var(--base-ink));
+  --color-line-strong: color-mix(
+    in srgb,
+    var(--base-surface) 75%,
+    var(--base-ink)
+  );
+
+  /* Tipografi & Turunannya */
+  --color-ink: var(--base-ink);
+  --color-ink-secondary: color-mix(
+    in srgb,
+    var(--base-ink) 68%,
+    var(--base-canvas)
+  );
+  --color-ink-muted: color-mix(
+    in srgb,
+    var(--base-ink) 45%,
+    var(--base-canvas)
+  );
+
+  /* Brand & State Interaktifnya (Hover & Soft Background) */
+  --color-brand: var(--base-brand);
+  --color-brand-hover: color-mix(
+    in srgb,
+    var(--base-brand) 85%,
+    var(--base-ink)
+  );
+  --color-brand-soft: color-mix(in srgb, var(--base-brand) 15%, transparent);
+  --color-brand-ink: var(--base-brand);
+  --color-on-brand: var(--base-on-brand);
+
+  /* Status Semantik (Langsung pakai palet Tailwind) */
+  --color-danger: var(--color-red-500);
+  --color-success: var(--color-emerald-500);
+}
+
+@layer base {
+  /* Element level 1 kustomisasi manual */
+  /* Memberikan behavior style untuk menimpa style defaultnya */
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-inter);
+  }
+
+  /* Menimpa style bawaan canvas browser (body) */
+  body {
+    @apply bg-canvas text-ink antialiased transition-colors duration-200;
+  }
+
+  /* Selection yang aktif ketika kita melakukan selection atau paling familiar, melakukan action dengan menekan ctrl + a */
+  ::selection {
+    @apply bg-brand text-on-brand;
+  }
+
+  /* Selection yang aktif pada saat "tab" ditekan */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+  /* Element level 1 kustomisasi manual */
+
+  /* Element level 2 kustomisasi manual */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-space-grotesk font-semibold tracking-tight text-ink;
+  }
+
+  h1 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  h2 {
+    @apply text-xl sm:text-2xl;
+  }
+
+  h3 {
+    @apply text-lg;
+  }
+
+  p {
+    @apply leading-relaxed text-ink-secondary;
+  }
+
+  label {
+    @apply text-sm font-medium text-ink;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    @apply w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    @apply cursor-pointer;
+  }
+  /* Element level 2 kustomisasi manual */
+
+  /* Element level 3 kustomisasi manual */
+  small {
+    @apply text-xs text-ink-muted;
+  }
+
+  hr {
+    @apply my-4 border-line;
+  }
+
+  code {
+    @apply rounded bg-surface-muted px-1.5 py-0.5 font-mono text-xs text-brand-ink;
+  }
+
+  /* Element level 3 kustomisasi manual */
+}
+
+/* Element level 4 kustomisasi manual */
+@layer components {
+  .card-surface {
+    @apply rounded-xl border border-line bg-surface transition-colors;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-muted disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .icon-btn {
+    @apply inline-flex items-center justify-center rounded-xl border border-line-strong bg-surface p-2 text-ink transition-colors hover:bg-surface-muted;
+  }
+}
