@@ -11,7 +11,7 @@ export default function Navbar(): ReactElement {
     }`;
 
   return (
-    <header className="sticky top-0 z-20 pt-4 px-4 sm:px-8">
+    <header className="sticky top-0 z-20 pt-4 px-4 sm:px-6">
       <nav
         aria-label="Navigasi Utama"
         className="max-w-6xl mx-auto flex items-center justify-between gap-4 p-4 bg-surface/80 backdrop-blur-md rounded-xl border border-line transition-colors"
