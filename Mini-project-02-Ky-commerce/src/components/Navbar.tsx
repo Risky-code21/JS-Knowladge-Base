@@ -32,7 +32,7 @@ export default function Navbar(): ReactElement {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/navbar" className={navLinkClass}>
+            <NavLink to="/orders" className={navLinkClass}>
               Pesanan
             </NavLink>
           </li>
