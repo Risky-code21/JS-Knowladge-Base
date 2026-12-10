@@ -1,9 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import "./styles/index.css";
+import Navbar from "./components/Navbar";
+import { BrowserRouter, Route, Routes } from "react-router";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <h1>Halo kak</h1>
+    <BrowserRouter>
+      <div className="p-8 ">
+        <Routes>
+          <Route path="/navbar" element={<Navbar />}></Route>
+        </Routes>
+      </div>
+    </BrowserRouter>
   </StrictMode>,
 );
