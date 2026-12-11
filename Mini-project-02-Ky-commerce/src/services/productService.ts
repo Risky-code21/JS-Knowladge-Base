@@ -1,4 +1,4 @@
-import { intialProducts } from "../data/product";
+import { initialProducts } from "../data/product";
 import type { Product } from "../types/product";
 
 const PRODUCT_KEY = "ky_products_v1";
@@ -14,8 +14,8 @@ const seedProducts = (): Product[] => {
 
   // Jika data belum tersedia di local storage, maka kita set terlebih dahulu datanya
   if (!existing) {
-    localStorage.setItem(PRODUCT_KEY, JSON.stringify(intialProducts));
-    return intialProducts;
+    localStorage.setItem(PRODUCT_KEY, JSON.stringify(initialProducts));
+    return initialProducts;
   }
 
   // Baris ini akan tereksekusi ketika kode tidak pernah menyentuh block scope dari if
