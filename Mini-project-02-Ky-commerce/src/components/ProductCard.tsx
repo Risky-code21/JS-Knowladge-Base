@@ -7,6 +7,7 @@ interface ProductCardProps {
   slug?: string;
   imagePath?: string;
   productName?: string;
+  productCategory?: string;
   productDesc?: string;
   productStok?: number;
 }
@@ -16,10 +17,12 @@ export default function ProductCard({
   slug = "slug",
   imagePath,
   productName = "Product",
+  productCategory = "Category",
   productDesc = "Description",
   productStok = 0,
 }: ProductCardProps): ReactElement {
   const isOutOfStock = productStok <= 0;
+  console.log(imagePath);
 
   return (
     <article className="rounded-2xl overflow-hidden flex flex-col border border-line bg-surface col-span-1 transition-colors">
@@ -37,6 +40,7 @@ export default function ProductCard({
 
       <div className="flex flex-col flex-1 justify-between gap-6 p-4">
         <header className="flex flex-col gap-1.5">
+          <small>{productCategory}</small>
           <h2 className="text-lg">
             <Link
               to={`/product/${slug}`}
