@@ -15,6 +15,7 @@ export default function ProductDetailPage() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // [SLOT 1 & 2]: Tempat menambahkan state activeImage & quantity nanti
+  const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     const loadPageData = async () => {
@@ -57,7 +58,8 @@ export default function ProductDetailPage() {
   }
 
   const isOutOfStock = product.stock <= 0;
-  const unitPrice = formatCurrency(product.price);
+  const formatedUnitPrice = formatCurrency(product.price);
+  const formattedTotalPrice = formatCurrency(product.price * quantity);
 
   return (
     <article className="flex flex-col gap-6">
@@ -125,10 +127,12 @@ export default function ProductDetailPage() {
         <div className="flex flex-col gap-1.5 p-4 rounded-2xl border border-line bg-surface">
           <p className="text-sm">
             Harga satuan{" "}
-            <span className="font-semibold text-ink">{unitPrice}</span>
+            <span className="font-semibold text-ink">{formatedUnitPrice}</span>
           </p>
-          <h2 className="text-3xl sm:text-4xl">{unitPrice}</h2>
-          <p className="text-sm">1 item × {unitPrice}</p>
+          <h2 className="text-3xl sm:text-4xl">{formattedTotalPrice}</h2>
+          <p className="text-sm">
+            {quantity} item × {formatedUnitPrice}
+          </p>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -139,18 +143,20 @@ export default function ProductDetailPage() {
                 type="button"
                 aria-label="Kurangi jumlah"
                 className="text-ink cursor-pointer"
+                onClick={() => setQuantity(quantity - 1)}
               >
                 <Minus size={18} aria-hidden="true" />
               </button>
 
               <span className="font-semibold text-ink min-w-5 text-center">
-                {isOutOfStock ? 0 : 1}
+                {isOutOfStock ? 0 : quantity}
               </span>
 
               <button
                 type="button"
                 aria-label="Tambah jumlah"
                 className="text-ink cursor-pointer"
+                onClick={() => setQuantity(quantity + 1)}
               >
                 <Plus size={18} aria-hidden="true" />
               </button>
