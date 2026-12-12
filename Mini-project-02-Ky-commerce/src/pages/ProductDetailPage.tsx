@@ -1,5 +1,5 @@
 import { Minus, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import ProductCard from "../components/ProductCard";
 import { productService } from "../services/productService";
@@ -12,10 +12,14 @@ export default function ProductDetailPage() {
   const { slug = "" } = useParams();
   const [product, setProduct] = useState<Product>();
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // [SLOT 1 & 2]: Tempat menambahkan state activeImage & quantity nanti
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [quantity, setQuantity] = useState(1);
+  const [activeImage, setActiveImage] = useState<string>();
+
+  const handleChangeImage = (image: string) => {
+    setActiveImage(image);
+  };
 
   useEffect(() => {
     const loadPageData = async () => {
@@ -32,6 +36,7 @@ export default function ProductDetailPage() {
         setRelatedProducts(related);
       }
 
+      setActiveImage(currentProduct?.image);
       setIsLoading(false);
     };
 
@@ -66,8 +71,9 @@ export default function ProductDetailPage() {
       {/* Galeri Foto Utama (Statis: menampilkan cover utama) */}
       <div className="h-80 sm:h-96 bg-brand-soft overflow-hidden rounded-2xl border border-line">
         <img
-          src={product.image || FALLBACK_IMAGE}
+          src={activeImage || FALLBACK_IMAGE}
           alt={product.name}
+          id="image-banner"
           // onError={(e) => {
           //   e.currentTarget.onerror = null;
           //   e.currentTarget.src = FALLBACK_IMAGE;
@@ -88,7 +94,8 @@ export default function ProductDetailPage() {
               key={index}
               type="button"
               aria-label={`Lihat foto ${product.name} ke-${index + 1}`}
-              className="h-24 w-24 shrink-0 bg-brand-soft overflow-hidden rounded-xl border border-line hover:border-brand transition-colors cursor-pointer"
+              className={`h-24 w-24 shrink-0 bg-brand-soft overflow-hidden rounded-xl border transition-colors cursor-pointer ${activeImage === image ? "border-brand" : "border-line hover:border-brand"}`}
+              onClick={() => handleChangeImage(image)}
             >
               <img
                 src={image}
