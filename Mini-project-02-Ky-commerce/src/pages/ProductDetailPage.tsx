@@ -24,6 +24,7 @@ export default function ProductDetailPage() {
   useEffect(() => {
     const loadPageData = async () => {
       setIsLoading(true);
+      setQuantity(1);
 
       const currentProduct = await productService.getProductBySlug(slug);
       setProduct(currentProduct);
@@ -41,7 +42,7 @@ export default function ProductDetailPage() {
     };
 
     loadPageData();
-    // [SLOT 3]: Tempat menambahkan window.scrollTo() saat berpindah produk
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [slug]);
 
   // Menampilkan loading saat sedang melakukan fetching data
@@ -74,10 +75,10 @@ export default function ProductDetailPage() {
           src={activeImage || FALLBACK_IMAGE}
           alt={product.name}
           id="image-banner"
-          // onError={(e) => {
-          //   e.currentTarget.onerror = null;
-          //   e.currentTarget.src = FALLBACK_IMAGE;
-          // }}
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = FALLBACK_IMAGE;
+          }}
           className="w-full h-full object-cover"
         />
       </div>
@@ -136,9 +137,11 @@ export default function ProductDetailPage() {
             Harga satuan{" "}
             <span className="font-semibold text-ink">{formatedUnitPrice}</span>
           </p>
-          <h2 className="text-3xl sm:text-4xl">{formattedTotalPrice}</h2>
+          <h2 className="text-3xl sm:text-4xl">
+            {quantity <= 0 ? formatedUnitPrice : formattedTotalPrice}
+          </h2>
           <p className="text-sm">
-            {quantity} item × {formatedUnitPrice}
+            {isOutOfStock ? 0 : quantity} item × {formatedUnitPrice}
           </p>
         </div>
 
@@ -149,8 +152,9 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 aria-label="Kurangi jumlah"
-                className="text-ink cursor-pointer"
-                onClick={() => setQuantity(quantity - 1)}
+                disabled={isOutOfStock || quantity <= 1}
+                className="text-ink disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                onClick={() => setQuantity(quantity <= 1 ? 1 : quantity - 1)}
               >
                 <Minus size={18} aria-hidden="true" />
               </button>
@@ -162,8 +166,13 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 aria-label="Tambah jumlah"
-                className="text-ink cursor-pointer"
-                onClick={() => setQuantity(quantity + 1)}
+                disabled={isOutOfStock || quantity >= product.stock}
+                className="text-ink disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                onClick={() =>
+                  setQuantity(
+                    quantity >= product.stock ? product.stock : quantity + 1,
+                  )
+                }
               >
                 <Plus size={18} aria-hidden="true" />
               </button>
