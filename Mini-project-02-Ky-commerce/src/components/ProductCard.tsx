@@ -22,7 +22,6 @@ export default function ProductCard({
   productStok = 0,
 }: ProductCardProps): ReactElement {
   const isOutOfStock = productStok <= 0;
-  console.log(imagePath);
 
   return (
     <article className="rounded-2xl overflow-hidden flex flex-col border border-line bg-surface col-span-1 transition-colors">
