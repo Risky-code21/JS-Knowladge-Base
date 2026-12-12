@@ -1,9 +1,12 @@
 import { Moon, ShoppingBag, ShoppingCart, Sun } from "lucide-react";
 import type { ReactElement } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 
 export default function Navbar(): ReactElement {
-  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  const { pathname } = useLocation();
+  const isCatalog = pathname === "/" || pathname.startsWith("/product/");
+
+  const navLinkClass = (isActive: boolean) =>
     `rounded-xl py-2 px-4 text-sm transition-colors ${
       isActive
         ? "bg-brand-soft font-semibold text-brand-ink"
@@ -27,17 +30,23 @@ export default function Navbar(): ReactElement {
 
         <ul className="hidden md:flex gap-2 items-center">
           <li>
-            <NavLink to="/" end className={navLinkClass}>
+            <NavLink to="/" end className={() => navLinkClass(isCatalog)}>
               Katalog
             </NavLink>
           </li>
           <li>
-            <NavLink to="/orders" className={navLinkClass}>
+            <NavLink
+              to="/orders"
+              className={({ isActive }) => navLinkClass(isActive)}
+            >
               Pesanan
             </NavLink>
           </li>
           <li>
-            <NavLink to="/profile" className={navLinkClass}>
+            <NavLink
+              to="/profile"
+              className={({ isActive }) => navLinkClass(isActive)}
+            >
               Profil
             </NavLink>
           </li>
