@@ -1,8 +1,128 @@
+import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
+import ProductCard from "../components/ProductCard";
+import { productService } from "../services/productService";
+import type { Product } from "../types/product";
+
 export default function HomePage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Ambil nilai "?category=..." dari URL (default ke "Semua")
+  const activeCategory = searchParams.get("category") || "Semua";
+
+  // Gabungkan "Semua" dengan daftar kategori unik dari data produk
+  const categories = [
+    "Semua",
+    ...new Set(products.map((product) => product.category)),
+  ];
+
+  // Ubah query param di URL tanpa pindah halaman (siap dipakai untuk filter nanti)
+  const handleSelectCategory = (category: string) => {
+    if (category === "Semua") {
+      setSearchParams({});
+      return;
+    }
+    setSearchParams({ category });
+  };
+
+  // Helper styling pill kategori aktif vs non-aktif (pakai token tema)
+  const getCategoryStyle = (category: string): string =>
+    activeCategory === category
+      ? "bg-brand text-on-brand border-brand"
+      : "bg-surface text-ink-secondary border-line-strong hover:bg-surface-muted hover:text-ink";
+
+  useEffect(() => {
+    const loadDataProduct = async () => {
+      const data = await productService.getProducts();
+      setProducts(data);
+    };
+
+    loadDataProduct();
+  }, []);
+
   return (
-    <>
-      <h1>Halo dari home page</h1>
-      <p>Dicoba untuk keperluan setup routing</p>
-    </>
+    <div className="flex flex-col gap-6">
+      {/* Header judul halaman & total produk */}
+      <header className="flex flex-col gap-1">
+        <h1>Katalog Produk</h1>
+        <p>{products.length} produk tersedia</p>
+      </header>
+
+      {/* Bar pencarian & dropdown urutkan harga (UI kerangka dulu) */}
+      <section
+        aria-label="Pencarian dan pengurutan produk"
+        className="flex flex-col sm:flex-row gap-3"
+      >
+        <div className="relative flex-1">
+          <label htmlFor="search-product" className="sr-only">
+            Cari produk
+          </label>
+          <Search
+            size={18}
+            aria-hidden="true"
+            className="absolute top-1/2 -translate-y-1/2 left-4 text-ink-muted pointer-events-none"
+          />
+          {/* Pakai pl-11 supaya teks tidak nabrak ikon Search */}
+          <input
+            id="search-product"
+            type="search"
+            placeholder="Cari nama produk..."
+            className="pl-11 py-2.5"
+          />
+        </div>
+
+        {/* Pakai defaultValue di <select> supaya React tidak komplain di console */}
+        <div className="sm:w-52">
+          <label htmlFor="sort-price" className="sr-only">
+            Urutkan harga
+          </label>
+          <select id="sort-price" name="sort" defaultValue="">
+            <option value="" disabled hidden>
+              Urutkan harga
+            </option>
+            <option value="termurah">Harga: Terendah</option>
+            <option value="termahal">Harga: Tertinggi</option>
+          </select>
+        </div>
+      </section>
+
+      {/* Pill filter kategori (pakai <button> biar lebih semantik & ramah keyboard) */}
+      <div
+        role="group"
+        aria-label="Filter kategori produk"
+        className="flex flex-wrap gap-2 items-center"
+      >
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => handleSelectCategory(category)}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors cursor-pointer ${getCategoryStyle(category)}`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      {/* Grid utama katalog produk */}
+      <section
+        aria-label="Daftar produk"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            slug={product.slug}
+            imagePath={product.image}
+            productName={product.name}
+            productCategory={product.category}
+            productDesc={product.description}
+            productStok={product.stock}
+          />
+        ))}
+      </section>
+    </div>
   );
 }
