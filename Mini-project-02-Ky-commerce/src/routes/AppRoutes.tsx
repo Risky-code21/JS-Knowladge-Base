@@ -20,7 +20,7 @@ export default function AppRoutes() {
           {/* Home page */}
           <Route index element={<HomePage />}></Route>
           {/* Product detail page*/}
-          <Route path="product" element={<ProductDetailPage />}></Route>
+          <Route path="product/:slug" element={<ProductDetailPage />}></Route>
 
           {/* Pada pengembangan selanjutnya, masukan ke route protected */}
           {/* Alur traansaksi */}

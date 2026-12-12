@@ -38,4 +38,25 @@ export const productService = {
     if (!product) throw new Error("Produk tidak ditemukan");
     return product;
   },
+
+  async getRelatedProducts(excludeId: string, limit = 3): Promise<Product[]> {
+    const products = await this.getProducts();
+    const candidates = products.filter((item) => item.id !== excludeId);
+
+    // Acak urutan indeks menggunakan Fisher-Yates Shuffle
+    for (let i = candidates.length - 1; i > 0; i--) {
+      // Membuat indeks random berdasarkan kombinasi loop dan function random
+      const randomIndex = Math.floor(Math.random() * (i + 1));
+
+      // Menukar posisi index secara acal via distucturing. Misal: [1,2,3] -> [3,2.1] -> [2,3,1] -> dst.
+      // Pertukaraan posisi hanya dilakukan sebanyak nilai panjang array yang dituju
+      [candidates[i], candidates[randomIndex]] = [
+        candidates[randomIndex],
+        candidates[i],
+      ];
+    }
+
+    // Membatasi nilai array yang diambil untuk kemudian dijadikan array baru dan dikembalikan
+    return candidates.slice(0, limit);
+  },
 };
