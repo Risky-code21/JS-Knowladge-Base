@@ -1,9 +1,10 @@
-import { Search } from "lucide-react";
+import { Ghost, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import ProductCard from "../components/ProductCard";
 import { productService } from "../services/productService";
 import type { Product } from "../types/product";
+import { useDebounce } from "../hooks/useDebounce";
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -26,6 +27,41 @@ export default function HomePage() {
     }
     setSearchParams({ category });
   };
+
+  // Fitur untuk pencarian debounce dihalaman home page
+  const [search, setSearch] = useState<string>("");
+  const debouncedSearch = useDebounce(search, 100);
+
+  const [filterPrice, setFilterPrice] = useState<string>("Harga: termurah");
+
+  // Data produk yang sudah difilter berdasarkan hasil pencarian yang di debounce
+  const filtredProducts = products
+    .filter((product) => {
+      // Filter berdasarkan category
+      const matchesCategory =
+        activeCategory === "Semua" || product.category === activeCategory;
+
+      // Filter berdasarkan kecocokan string debounce value dengan string product name
+      const matchesSearch = product.name
+        .toLowerCase()
+        .trim()
+        .includes(debouncedSearch.toLowerCase().trim());
+
+      // Data product yang lolos hanya yang lolos seluruh seleksi diatas
+      return matchesCategory && matchesSearch;
+    })
+    // Menggunakan metode toSorted untuk melakukan sorting harga kemudian menyandingkannya dengan nilai state
+    .toSorted((a, b) => {
+      if (filterPrice === "termurah") {
+        return a.price - b.price;
+      }
+
+      if (filterPrice === "termahal") {
+        return b.price - a.price;
+      }
+
+      return 0;
+    });
 
   // Helper styling pill kategori aktif vs non-aktif (pakai token tema)
   const getCategoryStyle = (category: string): string =>
@@ -70,6 +106,8 @@ export default function HomePage() {
             type="search"
             placeholder="Cari nama produk..."
             className="pl-11 py-2.5"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
           />
         </div>
 
@@ -78,12 +116,15 @@ export default function HomePage() {
           <label htmlFor="sort-price" className="sr-only">
             Urutkan harga
           </label>
-          <select id="sort-price" name="sort" defaultValue="">
-            <option value="" disabled hidden>
-              Urutkan harga
-            </option>
-            <option value="termurah">Harga: Terendah</option>
-            <option value="termahal">Harga: Tertinggi</option>
+          <select
+            id="sort-price"
+            name="sort"
+            defaultValue="termurah"
+            value={filterPrice}
+            onChange={(event) => setFilterPrice(event.target.value)}
+          >
+            <option value="termurah">Harga: Termurah</option>
+            <option value="termahal">Harga: Termahal</option>
           </select>
         </div>
       </section>
@@ -107,22 +148,37 @@ export default function HomePage() {
       </div>
 
       {/* Grid utama katalog produk */}
-      <section
-        aria-label="Daftar produk"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            slug={product.slug}
-            imagePath={product.image}
-            productName={product.name}
-            productCategory={product.category}
-            productDesc={product.description}
-            productStok={product.stock}
-          />
-        ))}
-      </section>
+
+      {filtredProducts.length > 0 ? (
+        <section
+          aria-label="Daftar produk"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filtredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              slug={product.slug}
+              imagePath={product.image}
+              productName={product.name}
+              productPrice={product.price}
+              productCategory={product.category}
+              productDesc={product.description}
+              productStok={product.stock}
+            />
+          ))}
+        </section>
+      ) : (
+        <section>
+          <div className="flex flex-col gap-3 text-center items-center justify-center h-80 ">
+            <Ghost size={120} strokeWidth={1} className="text-brand" />
+            <h1>
+              <span className="text-brand">{search || "Produk"}</span> tidak
+              ditemukan
+            </h1>
+            <p>Uupsss.. Coba kata kunci lain ya!</p>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
