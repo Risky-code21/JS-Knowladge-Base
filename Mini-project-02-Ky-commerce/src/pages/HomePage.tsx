@@ -1,9 +1,10 @@
-import { Search } from "lucide-react";
+import { FaceSlightlyFrowning, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import ProductCard from "../components/ProductCard";
 import { productService } from "../services/productService";
 import type { Product } from "../types/product";
+import { useDebounce } from "../hooks/useDebounce";
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -26,6 +27,19 @@ export default function HomePage() {
     }
     setSearchParams({ category });
   };
+
+  // Fitur untuk pencarian debounce dihalaman home page
+  const [search, setSearch] = useState<string>("");
+  const debouncedSearch = useDebounce(search, 100);
+
+  // Data produk yang sudah difilter berdasarkan hasil pencarian yang di debounce
+  const filtredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .trim()
+      .includes(debouncedSearch.toLowerCase().trim());
+    return matchesSearch;
+  });
 
   // Helper styling pill kategori aktif vs non-aktif (pakai token tema)
   const getCategoryStyle = (category: string): string =>
@@ -70,6 +84,8 @@ export default function HomePage() {
             type="search"
             placeholder="Cari nama produk..."
             className="pl-11 py-2.5"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
           />
         </div>
 
@@ -107,22 +123,36 @@ export default function HomePage() {
       </div>
 
       {/* Grid utama katalog produk */}
-      <section
-        aria-label="Daftar produk"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            slug={product.slug}
-            imagePath={product.image}
-            productName={product.name}
-            productCategory={product.category}
-            productDesc={product.description}
-            productStok={product.stock}
-          />
-        ))}
-      </section>
+
+      {filtredProducts.length > 0 ? (
+        <section
+          aria-label="Daftar produk"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filtredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              slug={product.slug}
+              imagePath={product.image}
+              productName={product.name}
+              productCategory={product.category}
+              productDesc={product.description}
+              productStok={product.stock}
+            />
+          ))}
+        </section>
+      ) : (
+        <section>
+          <div className="flex flex-col gap-3 text-center items-center justify-center h-80 ">
+            <FaceSlightlyFrowning size={120} />
+            <h1>
+              <span className="text-brand">{search || "Produk"}</span> tidak
+              ditemukan
+            </h1>
+            <p>Uupsss.. Coba kata kunci lain ya!</p>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
