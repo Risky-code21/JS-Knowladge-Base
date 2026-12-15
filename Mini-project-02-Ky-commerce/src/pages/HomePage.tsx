@@ -37,15 +37,12 @@ export default function HomePage() {
     // Filter berdasarkan category
     const matchesCategory =
       activeCategory === "Semua" || product.category === activeCategory;
-    console.log(`ini dari category: ${matchesCategory}`);
-    console.log(`category params: ${activeCategory}`);
 
     // Filter berdasarkan kecocokan string debounce value dengan string product name
     const matchesSearch = product.name
       .toLowerCase()
       .trim()
       .includes(debouncedSearch.toLowerCase().trim());
-    console.log(`ini dari search: ${matchesSearch}`);
 
     // Data product yang lolos hanya yang lolos seluruh seleksi diatas
     return matchesCategory && matchesSearch;
