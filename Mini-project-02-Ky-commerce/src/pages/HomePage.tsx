@@ -1,4 +1,4 @@
-import { FaceSlightlyFrowning, Search } from "lucide-react";
+import { Ghost, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import ProductCard from "../components/ProductCard";
@@ -34,11 +34,18 @@ export default function HomePage() {
 
   // Data produk yang sudah difilter berdasarkan hasil pencarian yang di debounce
   const filtredProducts = products.filter((product) => {
+    // Filter berdasarkan category
+    const matchesCategory =
+      activeCategory === "semua" || product.category === activeCategory;
+
+    // Filter berdasarkan kecocokan string debounce value dengan string product name
     const matchesSearch = product.name
       .toLowerCase()
       .trim()
       .includes(debouncedSearch.toLowerCase().trim());
-    return matchesSearch;
+
+    // Data product yang lolos hanya yang lolos seluruh seleksi diatas
+    return matchesCategory && matchesSearch;
   });
 
   // Helper styling pill kategori aktif vs non-aktif (pakai token tema)
@@ -145,7 +152,7 @@ export default function HomePage() {
       ) : (
         <section>
           <div className="flex flex-col gap-3 text-center items-center justify-center h-80 ">
-            <FaceSlightlyFrowning size={120} />
+            <Ghost size={120} />
             <h1>
               <span className="text-brand">{search || "Produk"}</span> tidak
               ditemukan
