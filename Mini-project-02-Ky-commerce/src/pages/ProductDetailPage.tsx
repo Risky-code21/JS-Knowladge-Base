@@ -213,14 +213,15 @@ export default function ProductDetailPage() {
         >
           <h2>Produk Lainnya</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {relatedProducts.map((item) => (
+            {relatedProducts.map((product) => (
               <ProductCard
-                key={item.id}
-                slug={item.slug}
-                imagePath={item.image}
-                productName={item.name}
-                productDesc={item.shortDescription}
-                productStok={item.stock}
+                key={product.id}
+                slug={product.slug}
+                imagePath={product.image}
+                productName={product.name}
+                productPrice={product.price}
+                productDesc={product.shortDescription}
+                productStok={product.stock}
               />
             ))}
           </div>
