@@ -36,13 +36,16 @@ export default function HomePage() {
   const filtredProducts = products.filter((product) => {
     // Filter berdasarkan category
     const matchesCategory =
-      activeCategory === "semua" || product.category === activeCategory;
+      activeCategory === "Semua" || product.category === activeCategory;
+    console.log(`ini dari category: ${matchesCategory}`);
+    console.log(`category params: ${activeCategory}`);
 
     // Filter berdasarkan kecocokan string debounce value dengan string product name
     const matchesSearch = product.name
       .toLowerCase()
       .trim()
       .includes(debouncedSearch.toLowerCase().trim());
+    console.log(`ini dari search: ${matchesSearch}`);
 
     // Data product yang lolos hanya yang lolos seluruh seleksi diatas
     return matchesCategory && matchesSearch;
@@ -152,7 +155,7 @@ export default function HomePage() {
       ) : (
         <section>
           <div className="flex flex-col gap-3 text-center items-center justify-center h-80 ">
-            <Ghost size={120} />
+            <Ghost size={120} strokeWidth={1} className="text-brand" />
             <h1>
               <span className="text-brand">{search || "Produk"}</span> tidak
               ditemukan
