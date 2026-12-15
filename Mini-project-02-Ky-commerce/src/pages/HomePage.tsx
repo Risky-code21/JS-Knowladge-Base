@@ -32,21 +32,36 @@ export default function HomePage() {
   const [search, setSearch] = useState<string>("");
   const debouncedSearch = useDebounce(search, 100);
 
+  const [filterPrice, setFilterPrice] = useState<string>("Harga: termurah");
+
   // Data produk yang sudah difilter berdasarkan hasil pencarian yang di debounce
-  const filtredProducts = products.filter((product) => {
-    // Filter berdasarkan category
-    const matchesCategory =
-      activeCategory === "Semua" || product.category === activeCategory;
+  const filtredProducts = products
+    .filter((product) => {
+      // Filter berdasarkan category
+      const matchesCategory =
+        activeCategory === "Semua" || product.category === activeCategory;
 
-    // Filter berdasarkan kecocokan string debounce value dengan string product name
-    const matchesSearch = product.name
-      .toLowerCase()
-      .trim()
-      .includes(debouncedSearch.toLowerCase().trim());
+      // Filter berdasarkan kecocokan string debounce value dengan string product name
+      const matchesSearch = product.name
+        .toLowerCase()
+        .trim()
+        .includes(debouncedSearch.toLowerCase().trim());
 
-    // Data product yang lolos hanya yang lolos seluruh seleksi diatas
-    return matchesCategory && matchesSearch;
-  });
+      // Data product yang lolos hanya yang lolos seluruh seleksi diatas
+      return matchesCategory && matchesSearch;
+    })
+    // Menggunakan metode toSorted untuk melakukan sorting harga kemudian menyandingkannya dengan nilai state
+    .toSorted((a, b) => {
+      if (filterPrice === "termurah") {
+        return a.price - b.price;
+      }
+
+      if (filterPrice === "termahal") {
+        return b.price - a.price;
+      }
+
+      return 0;
+    });
 
   // Helper styling pill kategori aktif vs non-aktif (pakai token tema)
   const getCategoryStyle = (category: string): string =>
@@ -101,12 +116,15 @@ export default function HomePage() {
           <label htmlFor="sort-price" className="sr-only">
             Urutkan harga
           </label>
-          <select id="sort-price" name="sort" defaultValue="">
-            <option value="" disabled hidden>
-              Urutkan harga
-            </option>
-            <option value="termurah">Harga: Terendah</option>
-            <option value="termahal">Harga: Tertinggi</option>
+          <select
+            id="sort-price"
+            name="sort"
+            defaultValue="termurah"
+            value={filterPrice}
+            onChange={(event) => setFilterPrice(event.target.value)}
+          >
+            <option value="termurah">Harga: Termurah</option>
+            <option value="termahal">Harga: Termahal</option>
           </select>
         </div>
       </section>
