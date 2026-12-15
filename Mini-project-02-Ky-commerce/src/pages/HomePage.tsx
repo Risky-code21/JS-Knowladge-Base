@@ -135,6 +135,7 @@ export default function HomePage() {
               slug={product.slug}
               imagePath={product.image}
               productName={product.name}
+              productPrice={product.price}
               productCategory={product.category}
               productDesc={product.description}
               productStok={product.stock}

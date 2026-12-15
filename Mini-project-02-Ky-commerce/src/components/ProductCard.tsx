@@ -1,12 +1,14 @@
 import { Plus } from "lucide-react";
 import type { ReactElement } from "react";
 import { Link } from "react-router";
+import { formatCurrency } from "../utils/formatCurrency";
 
 // Biasakan untuk membuat type interface tersendiri untuk element yang memerlukan props
 interface ProductCardProps {
   slug?: string;
   imagePath?: string;
   productName?: string;
+  productPrice?: number;
   productCategory?: string;
   productDesc?: string;
   productStok?: number;
@@ -17,6 +19,7 @@ export default function ProductCard({
   slug = "slug",
   imagePath,
   productName = "Product",
+  productPrice = 0,
   productCategory = "Category",
   productDesc = "Description",
   productStok = 0,
@@ -40,7 +43,7 @@ export default function ProductCard({
       <div className="flex flex-col flex-1 justify-between gap-6 p-4">
         <header className="flex flex-col gap-1.5">
           <small>{productCategory}</small>
-          <h2 className="text-lg">
+          <h4 className="text-lg">
             <Link
               to={`/product/${slug}`}
               aria-label={`Lihat detail ${productName}`}
@@ -48,7 +51,8 @@ export default function ProductCard({
             >
               {productName}
             </Link>
-          </h2>
+          </h4>
+          <h2>{formatCurrency(productPrice)}</h2>
           <p className="text-sm line-clamp-2">{productDesc}</p>
         </header>
 
