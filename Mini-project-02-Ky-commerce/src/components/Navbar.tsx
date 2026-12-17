@@ -1,10 +1,12 @@
 import { Moon, ShoppingBag, ShoppingCart, Sun } from "lucide-react";
-import type { ReactElement } from "react";
+import { useContext, type ReactElement } from "react";
 import { Link, NavLink, useLocation } from "react-router";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Navbar(): ReactElement {
   const { pathname } = useLocation();
   const isCatalog = pathname === "/" || pathname.startsWith("/product/");
+  const isLogin = useContext(AuthContext);
 
   const navLinkClass = (isActive: boolean) =>
     `rounded-xl py-2 px-4 text-sm transition-colors ${
@@ -34,22 +36,27 @@ export default function Navbar(): ReactElement {
               Katalog
             </NavLink>
           </li>
-          <li>
-            <NavLink
-              to="/orders"
-              className={({ isActive }) => navLinkClass(isActive)}
-            >
-              Pesanan
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/profile"
-              className={({ isActive }) => navLinkClass(isActive)}
-            >
-              Profil
-            </NavLink>
-          </li>
+
+          {isLogin && (
+            <>
+              <li>
+                <NavLink
+                  to="/orders"
+                  className={({ isActive }) => navLinkClass(isActive)}
+                >
+                  Pesanan
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/profile"
+                  className={({ isActive }) => navLinkClass(isActive)}
+                >
+                  Profil
+                </NavLink>
+              </li>
+            </>
+          )}
         </ul>
 
         <div className="flex gap-3 items-center">
@@ -70,12 +77,14 @@ export default function Navbar(): ReactElement {
             <ShoppingCart size={20} />
           </Link>
 
-          <Link
-            to="/login"
-            className="bg-brand hover:bg-brand-hover rounded-xl py-2 px-4 text-sm text-on-brand font-semibold transition-colors"
-          >
-            Sign Up
-          </Link>
+          {!isLogin && (
+            <Link
+              to="/login"
+              className="bg-brand hover:bg-brand-hover rounded-xl py-2 px-4 text-sm text-on-brand font-semibold transition-colors"
+            >
+              Sign Up
+            </Link>
+          )}
         </div>
       </nav>
     </header>
