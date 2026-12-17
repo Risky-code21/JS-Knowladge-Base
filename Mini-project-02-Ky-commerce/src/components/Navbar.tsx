@@ -22,7 +22,7 @@ export default function Navbar(): ReactElement {
         aria-label="Navigasi Utama"
         className="max-w-6xl mx-auto flex items-center justify-between gap-4 p-4 bg-surface/80 backdrop-blur-md rounded-xl border border-line transition-colors"
       >
-        <Link to="/" className="flex gap-3 items-center group">
+        <Link to="/" className="flex gap-3 items-center group sm:min-w-50">
           <div className="p-2 rounded-md bg-brand text-on-brand group-hover:bg-brand-hover transition-colors">
             <ShoppingBag size={20} />
           </div>
@@ -60,7 +60,7 @@ export default function Navbar(): ReactElement {
           )}
         </ul>
 
-        <div className="flex gap-3 items-center">
+        <div className="flex gap-3 justify-end items-center sm:min-w-50">
           <button
             type="button"
             aria-label="Ubah tema gelap atau terang"
