@@ -8,6 +8,7 @@ import HomePage from "../pages/HomePage";
 import CheckoutPage from "../pages/CheckoutPage";
 import ProfilePage from "../pages/ProfilePage";
 import CheckoutSuccessPage from "../pages/CheckoutSuccess";
+import ProtectedRoute from "./ProtectedRoute";
 
 export default function AppRoutes() {
   return (
@@ -15,30 +16,34 @@ export default function AppRoutes() {
       <Routes>
         {/* Public routes */}
         <Route path="/login" element={<LoginPage />}></Route>
+
         <Route path="/" element={<AppLayOut />}>
+          {/* Public routes */}
           {/* Eksplorasi pengguna */}
           {/* Home page */}
           <Route index element={<HomePage />}></Route>
           {/* Product detail page*/}
           <Route path="product/:slug" element={<ProductDetailPage />}></Route>
 
-          {/* Pada pengembangan selanjutnya, masukan ke route protected */}
+          {/* Protected routes */}
           {/* Alur traansaksi */}
           {/* Checkout Page */}
-          <Route path="checkout" element={<CheckoutPage />}></Route>
-          {/* Chcekout success page */}
-          <Route
-            path="checkout-success"
-            element={<CheckoutSuccessPage />}
-          ></Route>
+          <Route element={<ProtectedRoute />}>
+            <Route path="checkout" element={<CheckoutPage />}></Route>
+            {/* Chcekout success page */}
+            <Route
+              path="checkout-success"
+              element={<CheckoutSuccessPage />}
+            ></Route>
 
-          {/* Manajemen akun & arsip */}
-          {/* Cart page */}
-          <Route path="cart" element={<CartPage />}></Route>
-          {/* Order Page */}
-          <Route path="orders" element={<OrderPage />}></Route>
-          {/* Profile page */}
-          <Route path="profile" element={<ProfilePage />}></Route>
+            {/* Manajemen akun & arsip */}
+            {/* Cart page */}
+            <Route path="cart" element={<CartPage />}></Route>
+            {/* Order Page */}
+            <Route path="orders" element={<OrderPage />}></Route>
+            {/* Profile page */}
+            <Route path="profile" element={<ProfilePage />}></Route>
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
