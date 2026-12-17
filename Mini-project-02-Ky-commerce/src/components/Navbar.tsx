@@ -70,20 +70,22 @@ export default function Navbar(): ReactElement {
             <Sun size={20} className="hidden dark:block" />
           </button>
 
-          <Link
-            to="/cart"
-            aria-label="Redirect to cart page"
-            className="relative p-2 rounded-xl border border-line-strong bg-surface text-ink hover:bg-surface-muted transition-colors"
-          >
-            <ShoppingCart size={20} />
-          </Link>
+          {isLogin && (
+            <Link
+              to="/cart"
+              aria-label="Redirect to cart page"
+              className="relative p-2 rounded-xl border border-line-strong bg-surface text-ink hover:bg-surface-muted transition-colors"
+            >
+              <ShoppingCart size={20} />
+            </Link>
+          )}
 
           {!isLogin && (
             <Link
               to="/login"
               className="bg-brand hover:bg-brand-hover rounded-xl py-2 px-4 text-sm text-on-brand font-semibold transition-colors"
             >
-              Sign Up
+              Sign In
             </Link>
           )}
         </div>
