@@ -1,4 +1,5 @@
-import { Moon, ShoppingBag, ShoppingCart, Sun } from "lucide-react";
+// Mengimpor ikon User sebagai cadangan avatar ketika nama pengguna tidak tersedia
+import { Moon, ShoppingBag, ShoppingCart, Sun, User } from "lucide-react";
 import { type ReactElement } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext";
@@ -6,13 +7,30 @@ import { useAuth } from "../context/AuthContext";
 export default function Navbar(): ReactElement {
   const { pathname } = useLocation();
   const isCatalog = pathname === "/" || pathname.startsWith("/product/");
-  const { isLogin } = useAuth();
+  // Mengambil data user bersama isLogin agar tombol profil dapat menampilkan nama atau inisial pengguna
+  const { isLogin, user } = useAuth();
+
+  // Operator optional chaining mencegah error saat user bernilai null atau properti name belum ada
+  // Perintah trim menghapus spasi berlebih pada awal dan akhir teks nama
+  const userName = user?.name?.trim();
+  // Operator logika or memakai teks Profil sebagai cadangan apabila userName kosong atau tidak tersedia
+  const displayName = userName || "Profil";
+  // Mengambil huruf pertama dari nama lalu mengubahnya ke huruf kapital untuk isi lingkaran avatar
+  const userInitial = userName ? userName.charAt(0).toUpperCase() : "";
 
   const navLinkClass = (isActive: boolean) =>
     `rounded-xl py-2 px-4 text-sm transition-colors ${
       isActive
         ? "bg-brand-soft font-semibold text-brand-ink"
         : "text-ink-secondary hover:bg-surface-muted hover:text-ink"
+    }`;
+
+  // Menentukan gaya tombol profil secara dinamis agar berubah warna ketika rute profil sedang aktif
+  const profileLinkClass = (isActive: boolean) =>
+    `flex items-center gap-2 rounded-xl border py-2 px-2 sm:px-3 text-sm font-medium transition-colors ${
+      isActive
+        ? "border-brand bg-brand-soft text-brand-ink"
+        : "border-line-strong bg-surface text-ink hover:bg-surface-muted"
     }`;
 
   return (
@@ -79,7 +97,33 @@ export default function Navbar(): ReactElement {
             </Link>
           )}
 
-          {!isLogin && (
+          {isLogin ? (
+            // Operator ternary memilih satu dari dua elemen agar area kanan selalu terisi tombol profil atau Sign In
+            <NavLink
+              to="/profile"
+              // Menjelaskan tujuan tombol bagi pembaca layar saat teks nama disembunyikan pada layar kecil
+              aria-label="Buka halaman profil"
+              className={({ isActive }) => profileLinkClass(isActive)}
+            >
+              <span
+                // Kelas shrink mencegah lingkaran avatar menyempit saat nama pengguna panjang
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-on-brand"
+              >
+                {userInitial ? (
+                  // Menampilkan huruf inisial bila ada atau ikon User sebagai cadangan
+                  userInitial
+                ) : (
+                  <User size={14} />
+                )}
+              </span>
+              <span
+                // Kelas inline block dibutuhkan agar batas lebar maksimal dan truncate bekerja memotong teks panjang
+                className="hidden sm:inline-block max-w-28 truncate leading-5"
+              >
+                {displayName}
+              </span>
+            </NavLink>
+          ) : (
             <Link
               to="/login"
               className="bg-brand hover:bg-brand-hover rounded-xl py-2 px-4 text-sm text-on-brand font-semibold transition-colors"
