@@ -9,13 +9,16 @@ import CheckoutPage from "../pages/CheckoutPage";
 import ProfilePage from "../pages/ProfilePage";
 import CheckoutSuccessPage from "../pages/CheckoutSuccess";
 import ProtectedRoute from "./ProtectedRoute";
+import { GuestRoute } from "./GuestRoute";
 
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
         {/* Public routes */}
-        <Route path="/login" element={<LoginPage />}></Route>
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+        </Route>
 
         <Route path="/" element={<AppLayOut />}>
           {/* Public routes */}
