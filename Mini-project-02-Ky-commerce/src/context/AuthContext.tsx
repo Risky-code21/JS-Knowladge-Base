@@ -13,7 +13,6 @@ export const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthContextProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(() => {
     const existingSession = authService.getSession();
-    console.log(existingSession);
     return existingSession;
   });
 

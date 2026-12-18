@@ -7,7 +7,6 @@ export default function Navbar(): ReactElement {
   const { pathname } = useLocation();
   const isCatalog = pathname === "/" || pathname.startsWith("/product/");
   const { isLogin } = useAuth();
-  console.log(isLogin);
 
   const navLinkClass = (isActive: boolean) =>
     `rounded-xl py-2 px-4 text-sm transition-colors ${

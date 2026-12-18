@@ -10,7 +10,6 @@ export const authService = {
     try {
       const rawData = localStorage.getItem(KEY);
       if (!rawData) return null;
-      console.log("hai");
       const parsedData: unknown = JSON.parse(rawData);
       return typeof parsedData === "object" &&
         parsedData !== null &&
