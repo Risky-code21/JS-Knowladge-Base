@@ -1,7 +1,23 @@
+import { useState } from "react";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router";
 
 export default function LoginPage() {
+  const { login } = useAuth();
+  // Pastikan hook selalu di deklarasikan terlebih dahulu!
+  const navigate = useNavigate();
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+
+  const handleClick = () => {
+    login(email, password);
+
+    // Pendekatan imperatif untuk melakukan redirect
+    navigate("/", { replace: true });
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -23,6 +39,8 @@ export default function LoginPage() {
               id="input-email"
               placeholder="nama@gmail.com"
               name="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               className="text-ink-muted p-2.5 rounded-md"
             ></input>
           </div>
@@ -37,11 +55,16 @@ export default function LoginPage() {
               type="password"
               placeholder="nama@gmail.com"
               name="email"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
               className="text-ink-muted p-2.5 rounded-md"
             ></input>
           </div>
 
-          <button className="bg-brand hover:bg-brand-hover rounded-xl py-4 px-4 text-sm text-on-brand font-semibold transition-colors">
+          <button
+            onClick={handleClick}
+            className="bg-brand hover:bg-brand-hover rounded-xl py-4 px-4 text-sm text-on-brand font-semibold transition-colors"
+          >
             Masuk
           </button>
         </form>
