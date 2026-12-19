@@ -1,4 +1,4 @@
-export interface cart {
+export interface CartItem {
   productId: string;
   productSlug: string;
   productName: string;
