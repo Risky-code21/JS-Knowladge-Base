@@ -12,6 +12,8 @@ interface ProductCardProps {
   productCategory?: string;
   productDesc?: string;
   productStok?: number;
+  // Callback opsional dari parent untuk memicu aksi tambah ke keranjang dari kartu katalog
+  onAddToCart?: () => void;
 }
 
 export default function ProductCard({
@@ -23,8 +25,15 @@ export default function ProductCard({
   productCategory = "Category",
   productDesc = "Description",
   productStok = 0,
+  onAddToCart,
 }: ProductCardProps): ReactElement {
   const isOutOfStock = productStok <= 0;
+
+  // Menjaga agar aksi tidak berjalan saat stok habis dan mengabaikan pemanggilan jika prop belum diteruskan
+  const handleCartClick = () => {
+    if (isOutOfStock) return;
+    onAddToCart?.();
+  };
 
   return (
     <article className="rounded-2xl overflow-hidden flex flex-col border border-line bg-surface col-span-1 transition-colors">
@@ -64,6 +73,7 @@ export default function ProductCard({
           <button
             type="button"
             disabled={isOutOfStock}
+            onClick={handleCartClick}
             aria-label={`Tambah ${productName} ke keranjang`}
             className="flex gap-1.5 items-center justify-center text-sm font-medium py-2 px-3 rounded-xl border border-brand text-brand-ink transition-colors hover:bg-brand hover:text-on-brand disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
           >
