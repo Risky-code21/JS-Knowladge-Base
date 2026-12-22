@@ -27,8 +27,7 @@ export function cartReducer(state: CartItem[], action: CartAction): CartItem[] {
           item.productId === action.payload.productId
             ? {
                 ...item,
-                productQuantity:
-                  item.productQuantity + action.payload.productQuantity,
+                productQuantity: action.payload.productQuantity,
               }
             : item,
         );
@@ -45,10 +44,10 @@ export function cartReducer(state: CartItem[], action: CartAction): CartItem[] {
       }
 
       return state.map((item) =>
-        item.productId !== action.payload.productId
+        item.productId === action.payload.productId
           ? {
               ...item,
-              productQuantity: item.productQuantity + action.payload.quantity,
+              productQuantity: action.payload.quantity,
             }
           : item,
       );
