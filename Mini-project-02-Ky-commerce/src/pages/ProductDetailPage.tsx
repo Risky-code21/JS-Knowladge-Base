@@ -109,7 +109,6 @@ export default function ProductDetailPage() {
     productImage: activeImage || product.image || FALLBACK_IMAGE,
     productPrice: product.price,
     productQuantity: quantity,
-    productStock: product.stock,
   });
 
   const handleAddToCart = () => {
