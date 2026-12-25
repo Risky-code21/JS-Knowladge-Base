@@ -4,7 +4,7 @@ export type OrderStatus = "pending" | "success"; // union type
 
 export type PaymentMethod = "bank_transfer" | "e_wallet" | "qris" | "cod"; // union type
 
-// Type untuk dropshipping / kurir (semisalnya)
+// Type untuk penerima barang (semisalnya)
 export interface ShippingInfo {
   recipientName: string;
   phoneNumber: string;
