@@ -10,6 +10,7 @@ import ProfilePage from "../pages/ProfilePage";
 import CheckoutSuccessPage from "../pages/CheckoutSuccess";
 import ProtectedRoute from "./ProtectedRoute";
 import { GuestRoute } from "./GuestRoute";
+import OrderDetailPage from "../pages/OrderDetailPage";
 
 export default function AppRoutes() {
   return (
@@ -35,15 +36,19 @@ export default function AppRoutes() {
             <Route path="checkout" element={<CheckoutPage />}></Route>
             {/* Chcekout success page */}
             <Route
-              path="checkout-success"
+              path="/checkoutsuccess/:orderId"
               element={<CheckoutSuccessPage />}
-            ></Route>
+            />
 
             {/* Manajemen akun & arsip */}
             {/* Cart page */}
             <Route path="cart" element={<CartPage />}></Route>
             {/* Order Page */}
             <Route path="orders" element={<OrderPage />}></Route>
+            <Route
+              path="/orders/:orderId"
+              element={<OrderDetailPage />}
+            ></Route>
             {/* Profile page */}
             <Route path="profile" element={<ProfilePage />}></Route>
           </Route>
