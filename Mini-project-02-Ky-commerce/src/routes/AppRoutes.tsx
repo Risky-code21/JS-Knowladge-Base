@@ -35,9 +35,9 @@ export default function AppRoutes() {
             <Route path="checkout" element={<CheckoutPage />}></Route>
             {/* Chcekout success page */}
             <Route
-              path="checkout-success"
+              path="/checkoutsuccess/:orderId"
               element={<CheckoutSuccessPage />}
-            ></Route>
+            />
 
             {/* Manajemen akun & arsip */}
             {/* Cart page */}
