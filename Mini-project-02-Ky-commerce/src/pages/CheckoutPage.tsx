@@ -137,7 +137,12 @@ export default function CheckoutPage(): ReactElement {
 
     orderService.createOrder(newOrder);
     handleClear();
-    navigate("/orders");
+    navigate(
+      status === "success" ? `/orders/success/${newOrder.id}` : "/orders",
+      {
+        replace: true,
+      },
+    );
   };
 
   if (items.length === 0) {
