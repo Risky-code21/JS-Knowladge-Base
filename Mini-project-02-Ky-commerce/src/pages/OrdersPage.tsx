@@ -202,8 +202,9 @@ export default function OrdersPage(): ReactElement {
                       key={`${order.id}-${item.productId}`}
                       className="flex items-center gap-3"
                     >
+                      {/* Ubah link gambar dan nama produk di OrdersPage agar mengarah ke OrderDetailPage */}
                       <Link
-                        to={`/product/${item.productSlug}`}
+                        to={`/orders/${order.id}`}
                         className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-line bg-brand-soft"
                       >
                         <img
@@ -219,20 +220,15 @@ export default function OrdersPage(): ReactElement {
 
                       <div className="min-w-0 flex-1">
                         <Link
-                          to={`/product/${item.productSlug}`}
-                          className="block truncate text-sm font-medium text-ink hover:text-brand-ink transition-colors"
+                          to={`/orders/${order.id}`}
+                          className="block truncate text-sm font-medium text-ink transition-colors hover:text-brand-ink"
                         >
                           {item.productName}
                         </Link>
-                        {/* Diselaraskan dengan properti OrderItem di src/types/order.ts */}
                         <p className="text-xs text-ink-muted">
                           {item.quantity} × {formatCurrency(item.unitPrice)}
                         </p>
                       </div>
-
-                      <span className="shrink-0 text-sm font-medium text-ink">
-                        {formatCurrency(item.subtotal)}
-                      </span>
                     </li>
                   ))}
                 </ul>
