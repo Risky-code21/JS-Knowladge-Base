@@ -1,7 +1,7 @@
 import type { ProfileFormValues, User } from "../schemas/userSchema";
 
 // Key unik agar tidak bertabrakan dengan project lain di localhost
-const KEY = "user-ky-commerce-session";
+const KEY = "ky-commerce-session";
 
 // Type guard runtime untuk memastikan bentuk dan tipe data dari localStorage valid
 function isUser(data: unknown): data is User {
