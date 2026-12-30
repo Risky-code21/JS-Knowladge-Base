@@ -10,7 +10,7 @@ interface AuthContextType {
   user: User | null;
   isLogin: boolean;
   login: (payload: AuthFormValues) => void;
-  updateProfile: (payload: ProfileFormValues) => void;
+  updateProfile: (payload: ProfileFormValues) => boolean;
   logOut: () => void;
 }
 
@@ -44,6 +44,7 @@ export function AuthContextProvider({ children }: { children: ReactNode }) {
     const data = authService.updateProfile(payload);
     if (!data) return false;
     setUser(data);
+    return true;
   };
 
   // Logout dan menghapus sesi pengguna
