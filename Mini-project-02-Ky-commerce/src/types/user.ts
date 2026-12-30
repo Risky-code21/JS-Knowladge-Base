@@ -1,7 +1,2 @@
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  address: string;
-}
+// Melakukan re export dengan sumber tetap pada file user schema
+export type { User } from "../schemas/userSchema";

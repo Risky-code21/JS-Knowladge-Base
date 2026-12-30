@@ -1,17 +1,23 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { authService, type SessionUser } from "../services/authService";
+import { authService } from "../services/authService";
+import type {
+  AuthFormValues,
+  ProfileFormValues,
+  User,
+} from "../schemas/userSchema";
 
 interface AuthContextType {
-  user: SessionUser | null;
+  user: User | null;
   isLogin: boolean;
-  login: (email: string, password: string) => void;
+  login: (payload: AuthFormValues) => void;
+  updateProfile: (payload: ProfileFormValues) => boolean;
   logOut: () => void;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthContextProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<SessionUser | null>(() => {
+  const [user, setUser] = useState<User | null>(() => {
     const existingSession = authService.getSession();
     return existingSession;
   });
@@ -20,12 +26,28 @@ export function AuthContextProvider({ children }: { children: ReactNode }) {
   // const [email, setEmail] = useState<string>("");
 
   // Menggunakan exception pada param password, karena password tidak diperlukan untuk membuat demo login ini
-  const login = (email: string, _password: string) => {
-    const data: SessionUser = { email, name: "risky" };
+  const login = (payload: AuthFormValues) => {
+    const data: User = {
+      id: `user-${Date.now()}`,
+      name: payload.email.split("@")[0],
+      email: payload.email,
+      phone: "",
+      address: "",
+    };
+
     authService.saveSession(data);
     setUser(data);
   };
 
+  // Handler untuk membantu pembuatan object yang akan dilempar kedalam servie untuk memperbaiki data
+  const updateProfile = (payload: ProfileFormValues) => {
+    const data = authService.updateProfile(payload);
+    if (!data) return false;
+    setUser(data);
+    return true;
+  };
+
+  // Logout dan menghapus sesi pengguna
   const logOut = () => {
     authService.clearSession();
     setUser(null);
@@ -37,6 +59,7 @@ export function AuthContextProvider({ children }: { children: ReactNode }) {
         user,
         isLogin: user !== null,
         login,
+        updateProfile,
         logOut,
       }}
     >
