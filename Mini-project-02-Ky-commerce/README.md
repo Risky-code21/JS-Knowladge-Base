@@ -2,7 +2,7 @@
 
 Mini-project aplikasi e-commerce berbasis React dan TypeScript untuk latihan pengembangan frontend. Seluruh proses autentikasi, keranjang, dan transaksi berjalan sebagai simulasi menggunakan `localStorage`.
 
-![Preview Ky Commerce](./docs/preview.png)
+![Preview Ky Commerce](./docs/preview.webp)
 
 ## Fitur Utama
 
