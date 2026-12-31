@@ -12,12 +12,16 @@ import { useState, type ReactElement } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
+import { useTheme } from "../context/ThemeContext";
 
 export default function Navbar(): ReactElement {
   const { pathname } = useLocation();
   const isCatalog = pathname === "/" || pathname.startsWith("/product/");
   // Mengambil data user bersama isLogin agar tombol profil dapat menampilkan nama atau inisial pengguna
   const { isLogin, user } = useAuth();
+
+  const { isDark, toggleTheme } = useTheme();
+
   // Mengambil array items dari CartContext untuk menghitung jumlah badge keranjang secara langsung
   const { items } = useCart();
   // State lokal untuk membuka atau menutup menu navigasi pada layar ponsel
@@ -108,11 +112,18 @@ export default function Navbar(): ReactElement {
           <div className="flex gap-2 sm:gap-3 justify-end items-center shrink-0">
             <button
               type="button"
-              aria-label="Ubah tema gelap atau terang"
-              className="p-2 rounded-xl border border-line-strong bg-surface text-ink hover:bg-surface-muted transition-colors cursor-pointer shrink-0"
+              onClick={toggleTheme}
+              aria-label={
+                isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+              }
+              aria-pressed={isDark}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink cursor-pointer"
             >
-              <Moon size={20} className="block dark:hidden" />
-              <Sun size={20} className="hidden dark:block" />
+              {isDark ? (
+                <Sun size={18} aria-hidden="true" />
+              ) : (
+                <Moon size={18} aria-hidden="true" />
+              )}
             </button>
 
             {isLogin && (
