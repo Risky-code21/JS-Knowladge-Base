@@ -1,9 +1,11 @@
 import { CheckCircle2, Clock, Package } from "lucide-react";
-import { useState, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { Link, useNavigate } from "react-router";
 import { orderService } from "../services/orderService";
 import type { Order, OrderStatus, PaymentMethod } from "../types/order";
 import { formatCurrency } from "../utils/formatCurrency";
+import { delay } from "../utils/delay";
+import OrdersPageSkeleton from "../components/Skeleton/OrderPageSkeleton";
 
 const FALLBACK_ORDER_IMAGE = "https://placehold.co/160x160?text=Product";
 
@@ -39,6 +41,27 @@ export default function OrdersPage(): ReactElement {
   );
   // State untuk tab filter aktif: "all" | "pending" | "success"
   const [activeTab, setActiveTab] = useState<OrderFilter>("all");
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const prepareOrderPage = async () => {
+      try {
+        await delay();
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    prepareOrderPage();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   // Menghitung jumlah pesanan per status langsung saat render untuk badge di tab
   const pendingCount = orders.filter(
@@ -66,6 +89,8 @@ export default function OrdersPage(): ReactElement {
     setOrders(updatedOrders);
     navigate(`/checkoutsuccess/${orderId}`);
   };
+
+  if (isLoading) return <OrdersPageSkeleton />;
 
   if (orders.length === 0) {
     return (
