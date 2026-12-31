@@ -1,9 +1,11 @@
 import { CheckCircle2, Clock, Package, ReceiptText } from "lucide-react";
-import type { ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { Link, useParams } from "react-router";
 import { orderService } from "../services/orderService";
 import type { PaymentMethod } from "../types/order";
 import { formatCurrency } from "../utils/formatCurrency";
+import { delay } from "../utils/delay";
+import CheckoutSuccessSkeleton from "../components/Skeleton/CheckoutSuccessSkeleton";
 
 const PAYMENT_LABELS: Record<PaymentMethod, string> = {
   bank_transfer: "Transfer Bank",
@@ -26,10 +28,33 @@ function formatOrderDate(isoDate: string): string {
   }
 }
 
-export default function OrderSuccessPage(): ReactElement {
+export default function checkoutSuccessPage(): ReactElement {
   const { orderId = "" } = useParams();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const prepareCartPage = async () => {
+      try {
+        await delay();
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    prepareCartPage();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
   // Mengambil detail pesanan dari localStorage berdasarkan ID di URL
   const order = orderService.getOrderById(orderId);
+
+  if (isLoading) return <CheckoutSuccessSkeleton />;
 
   if (!order) {
     return (
