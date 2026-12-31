@@ -21,6 +21,8 @@ import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { profileSchema, type ProfileFormValues } from "../schemas/userSchema";
 import { orderService } from "../services/orderService";
+import { delay } from "../utils/delay";
+import ProfilePageSkeleton from "../components/Skeleton/ProfileSkeleton";
 
 type FormErrors = Partial<Record<keyof ProfileFormValues, string>>;
 
@@ -42,6 +44,27 @@ export default function ProfilePage(): ReactElement | null {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [feedbackMessage, setFeedbackMessage] = useState<FeedbackState>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const prepareCartPage = async () => {
+      try {
+        await delay();
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    prepareCartPage();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   // Bersihkan notifikasi otomatis setelah 3 detik
   useEffect(() => {
@@ -49,6 +72,8 @@ export default function ProfilePage(): ReactElement | null {
     const timer = window.setTimeout(() => setFeedbackMessage(null), 3000);
     return () => window.clearTimeout(timer);
   }, [feedbackMessage]);
+
+  if (isLoading) return <ProfilePageSkeleton />;
 
   // Guard di bawah seluruh Hooks agar aturan Hooks React tetap aman
   if (!user) return null;

@@ -20,6 +20,8 @@ import {
   type PaymentMethod,
 } from "../types/order";
 import { formatCurrency } from "../utils/formatCurrency";
+import { delay } from "../utils/delay";
+import CheckoutPageSkeleton from "../components/Skeleton/CheckoutPageSkeleton";
 
 const PAYMENT_OPTIONS: { value: PaymentMethod; label: string }[] = [
   { value: "bank_transfer", label: "Transfer Bank" },
@@ -45,6 +47,28 @@ export default function CheckoutPage(): ReactElement {
   const [errors, setErrors] = useState<FormErrors>({});
 
   const [isPaymentOpen, setIsPaymentOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const prepareCartPage = async () => {
+      try {
+        await delay();
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    prepareCartPage();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
   const paymentDropdownRef = useRef<HTMLDivElement>(null);
 
   const activePaymentLabel =
@@ -138,12 +162,14 @@ export default function CheckoutPage(): ReactElement {
     orderService.createOrder(newOrder);
     handleClear();
     navigate(
-      status === "success" ? `/orders/success/${newOrder.id}` : "/orders",
+      status === "success" ? `/checkoutsuccess/${newOrder.id}` : "/orders",
       {
         replace: true,
       },
     );
   };
+
+  if (isLoading) return <CheckoutPageSkeleton />;
 
   if (items.length === 0) {
     return (

@@ -8,6 +8,8 @@ import { useDebounce } from "../hooks/useDebounce";
 import { productService } from "../services/productService";
 import type { CartItem } from "../types/cart";
 import type { Product } from "../types/product";
+import { delay } from "../utils/delay";
+import HomePageSkeleton from "../components/Skeleton/HomePageSkeleton";
 
 // Opsi pengurutan harga untuk dropdown kustom
 const SORT_OPTIONS = [
@@ -17,6 +19,8 @@ const SORT_OPTIONS = [
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -131,12 +135,37 @@ export default function HomePage() {
       : "bg-surface text-ink-secondary border-line-strong hover:bg-surface-muted hover:text-ink";
 
   useEffect(() => {
-    const loadDataProduct = async () => {
-      const data = await productService.getProducts();
-      setProducts(data);
+    let isCancelled = false;
+
+    const loadProducts = async () => {
+      setIsLoading(true);
+      setErrorMessage(null);
+
+      try {
+        await delay(); // otomatis memakai SIMULATED_DELAY_MS dari src/utils/delay.ts
+        // Ganti nama method di bawah sesuai method katalog di productService.ts kamu
+        const data = await productService.getProducts();
+        if (isCancelled) return;
+
+        setProducts(data);
+      } catch (error) {
+        if (isCancelled) return;
+        console.error("Gagal memuat katalog produk:", error);
+        setErrorMessage(
+          "Gagal memuat katalog produk. Silakan muat ulang halaman.",
+        );
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
     };
 
-    loadDataProduct();
+    loadProducts();
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   // Membersihkan pesan feedback secara otomatis setelah 3 detik
@@ -173,6 +202,25 @@ export default function HomePage() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isSortOpen]);
+
+  if (isLoading) {
+    return <HomePageSkeleton />;
+  }
+
+  if (errorMessage) {
+    return (
+      <section className="flex flex-col items-center justify-center gap-3 py-16 text-center">
+        <p className="font-medium text-ink">{errorMessage}</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover cursor-pointer"
+        >
+          Muat Ulang
+        </button>
+      </section>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">

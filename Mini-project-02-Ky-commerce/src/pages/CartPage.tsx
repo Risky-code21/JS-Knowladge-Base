@@ -1,15 +1,46 @@
 import { ShoppingBag, Trash2 } from "lucide-react";
-import type { ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { Link } from "react-router";
 import { useCart } from "../context/CartContext";
 import { formatCurrency } from "../utils/formatCurrency";
 import CartProductCard from "../components/CartProductCart";
 
+import { delay } from "../utils/delay";
+import CartPageSkeleton from "../components/Skeleton/CartPageSkeleton";
+
 export default function CartPage(): ReactElement {
   // Mengambil daftar item keranjang dan fungsi kosongkan keranjang dari CartContext
   const { items, handleClear } = useCart();
 
-  // Menghitung total kuantitas dan total harga langsung saat render tanpa state tambahan
+  // State jeda untuk menampilkan skeleton saat halaman pertama kali dibuka
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const prepareCartPage = async () => {
+      try {
+        await delay();
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    prepareCartPage();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
+  // Tampilkan skeleton sebelum pengecekan empty state agar tidak berkedip
+  if (isLoading) {
+    return <CartPageSkeleton />;
+  }
+
+  // Menghitung total kuantitas dan total harga hanya saat data siap dirender
   const totalItems = items.reduce((sum, item) => sum + item.productQuantity, 0);
   const totalPrice = items.reduce(
     (sum, item) => sum + item.productPrice * item.productQuantity,

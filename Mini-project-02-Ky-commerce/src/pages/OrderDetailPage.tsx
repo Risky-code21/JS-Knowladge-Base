@@ -6,11 +6,13 @@ import {
   Package,
   ReceiptText,
 } from "lucide-react";
-import { useState, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { Link, useParams } from "react-router";
 import { orderService } from "../services/orderService";
 import type { Order, PaymentMethod } from "../types/order";
 import { formatCurrency } from "../utils/formatCurrency";
+import { delay } from "../utils/delay";
+import OrderDetailSkeleton from "../components/Skeleton/OrderDetailSkeleton";
 
 const FALLBACK_ORDER_IMAGE = "https://placehold.co/160x160?text=Product";
 
@@ -43,6 +45,28 @@ export default function OrderDetailPage(): ReactElement {
     orderService.getOrderById(orderId),
   );
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const prepareCartPage = async () => {
+      try {
+        await delay();
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    prepareCartPage();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
   // Mengubah status pesanan dari pending menjadi success langsung di halaman detail
   const handleCompletePayment = () => {
     if (!order || order.status === "success") return;
@@ -52,6 +76,8 @@ export default function OrderDetailPage(): ReactElement {
       updatedOrders.find((item) => item.id === order.id) ?? null;
     setOrder(updatedOrder);
   };
+
+  if (isLoading) return <OrderDetailSkeleton />;
 
   if (!order) {
     return (
