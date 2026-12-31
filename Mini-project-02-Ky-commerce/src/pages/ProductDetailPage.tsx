@@ -8,6 +8,8 @@ import { productService } from "../services/productService";
 import type { CartItem } from "../types/cart";
 import type { Product } from "../types/product";
 import { formatCurrency } from "../utils/formatCurrency";
+import ProductDetailSkeleton from "../components/Skeleton/ProductDetailSkeleton";
+import { delay } from "../utils/delay";
 
 const FALLBACK_IMAGE = "https://placehold.co/800x500?text=Product";
 
@@ -20,7 +22,7 @@ export default function ProductDetailPage() {
   // Mengambil state keranjang dan handler aksi eksplisit dari CartContext
   const { items: cartItems, handleAdd } = useCart();
 
-  const [product, setProduct] = useState<Product>();
+  const [product, setProduct] = useState<Product | null>();
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -33,7 +35,6 @@ export default function ProductDetailPage() {
   };
 
   useEffect(() => {
-    // Flag pembatalan mencegah hasil fetch slug lama menimpa produk baru saat user berpindah cepat
     let isCancelled = false;
 
     const loadPageData = async () => {
@@ -41,25 +42,40 @@ export default function ProductDetailPage() {
       setQuantity(1);
       setFeedbackMessage(null);
 
-      const currentProduct = await productService.getProductBySlug(slug);
-      if (isCancelled) return;
-
-      setProduct(currentProduct);
-
-      if (currentProduct) {
-        const related = await productService.getRelatedProducts(
-          currentProduct.id,
-          6,
-        );
+      try {
+        // Jeda simulasi agar ProductDetailSkeleton sempat tampil
+        await delay();
         if (isCancelled) return;
 
-        setRelatedProducts(related);
-      } else {
-        setRelatedProducts([]);
-      }
+        const currentProduct = await productService.getProductBySlug(slug);
+        if (isCancelled) return;
 
-      setActiveImage(currentProduct?.image);
-      setIsLoading(false);
+        setProduct(currentProduct);
+        setActiveImage(currentProduct?.image);
+
+        if (currentProduct) {
+          const related = await productService.getRelatedProducts(
+            currentProduct.id,
+            6,
+          );
+          if (isCancelled) return;
+
+          setRelatedProducts(related);
+        } else {
+          setRelatedProducts([]);
+        }
+      } catch (error) {
+        if (isCancelled) return;
+
+        console.error("Gagal memuat detail produk:", error);
+        setProduct(null);
+        setRelatedProducts([]);
+        setActiveImage(undefined);
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
     };
 
     loadPageData();
@@ -72,7 +88,7 @@ export default function ProductDetailPage() {
 
   // Menampilkan loading saat sedang melakukan fetching data
   if (isLoading) {
-    return <p className="py-12 text-center">Memuat detail produk...</p>;
+    return <ProductDetailSkeleton />;
   }
 
   // Mengembalikan fallback page jika data product yang dicari melalui search param tidak tersedia
@@ -109,6 +125,7 @@ export default function ProductDetailPage() {
     productImage: activeImage || product.image || FALLBACK_IMAGE,
     productPrice: product.price,
     productQuantity: quantity,
+    productStock: product.stock,
   });
 
   const handleAddToCart = () => {
